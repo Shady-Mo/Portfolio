@@ -1,0 +1,117 @@
+.project-card {
+  --card-lift: 0px;
+}
+
+.project-card:hover {
+  --card-lift: -4px;
+  border-color: rgba(139, 92, 246, 0.28);
+}
+
+.project-card[data-accent='violet'] {
+  --card-accent: #8b5cf6;
+}
+
+.project-card[data-accent='cyan'] {
+  --card-accent: #06b6d4;
+}
+
+.project-card[data-accent='emerald'] {
+  --card-accent: #10b981;
+}
+
+/* Subtle Top Accent Gradient Hairline Bar */
+.card-top-bar {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, #8b5cf6 0%, #06b6d4 55%, transparent 100%);
+  opacity: 0.45;
+  pointer-events: none;
+  transition: opacity 280ms var(--ease-hover);
+}
+
+.project-card:hover .card-top-bar {
+  opacity: 0.95;
+}
+
+/* Subtle Architectural Node-Graph Corner Decoration */
+.card-corner-graph {
+  opacity: 0.16;
+  transition: opacity 280ms var(--ease-hover);
+}
+
+.project-card:hover .card-corner-graph {
+  opacity: 0.36;
+}
+
+/* Monospace Project Index Badge (01..07) */
+.project-index-badge {
+  background: rgba(7, 7, 12, 0.78);
+  border: 1px solid rgba(139, 92, 246, 0.3);
+  color: #c4b5fd;
+  transition: border-color 220ms var(--ease-hover), color 220ms var(--ease-hover);
+}
+
+.project-card:hover .project-index-badge {
+  border-color: rgba(6, 182, 212, 0.55);
+  color: #ffffff;
+}
+
+/* Flagship System Visual Prominence (PharmaLink) */
+.flagship-card {
+  background:
+    linear-gradient(135deg, rgba(139, 92, 246, 0.08) 0%, rgba(6, 182, 212, 0.04) 45%, transparent 78%),
+    rgba(15, 15, 25, 0.88);
+  border-color: rgba(139, 92, 246, 0.28);
+}
+
+.flagship-card .card-top-bar {
+  height: 2px;
+  background: linear-gradient(90deg, #8b5cf6 0%, #06b6d4 50%, #10b981 100%);
+  opacity: 0.75;
+}
+
+.flagship-pill {
+  background: linear-gradient(135deg, rgba(139, 92, 246, 0.2), rgba(16, 185, 129, 0.14));
+  border: 1px solid rgba(16, 185, 129, 0.4);
+  color: #a7f3d0;
+}
+
+.project-bullet-dot {
+  background-color: #06b6d4;
+  box-shadow: 0 0 8px #06b6d4;
+}
+
+.github-link-btn,
+.demo-link-btn {
+  transition:
+    transform 280ms var(--ease-spring-soft),
+    border-color 220ms var(--ease-hover),
+    background-color 220ms var(--ease-hover),
+    color 220ms var(--ease-hover);
+}
+
+.github-link-btn {
+  background: rgba(139, 92, 246, 0.14);
+  border: 1px solid rgba(139, 92, 246, 0.38);
+}
+
+.github-link-btn:hover {
+  transform: translate3d(0, -1px, 0);
+  background: rgba(139, 92, 246, 0.24);
+  border-color: rgba(6, 182, 212, 0.65);
+}
+
+.demo-link-btn {
+  background: rgba(6, 182, 212, 0.12);
+  border: 1px solid rgba(6, 182, 212, 0.38);
+}
+
+.demo-link-btn:hover {
+  transform: translate3d(0, -1px, 0);
+  background: rgba(6, 182, 212, 0.22);
+  border-color: rgba(16, 185, 129, 0.65);
+  color: #ffffff;
+}

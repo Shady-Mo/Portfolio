@@ -1,0 +1,149 @@
+<section
+  id="home"
+  #heroStage
+  class="hero-stage relative flex min-h-screen w-full items-center overflow-hidden bg-obsidian"
+>
+  <!-- Background Dual-Layer Composition (Pixel-Locked 1920x1080 WebP) -->
+  <div class="hero-bg-settle pointer-events-none absolute inset-0 select-none" aria-hidden="true">
+    <!-- Default Obsidian Dark Layer -->
+    <img
+      [src]="hero().baseImageUrl"
+      alt=""
+      width="1920"
+      height="1080"
+      decoding="async"
+      fetchpriority="high"
+      class="hero-layer-img hero-base-layer"
+    />
+
+    <!-- Vibrant Solved-State Reveal Layer (GPU Spotlight Mask) -->
+    <img
+      [src]="hero().revealImageUrl"
+      alt=""
+      width="1920"
+      height="1080"
+      decoding="async"
+      fetchpriority="high"
+      class="hero-layer-img hero-reveal-layer"
+    />
+
+    <!-- Left & Edge Obsidian Blending Scrims (Static GPU Layers) -->
+    <div class="hero-left-vignette"></div>
+    <div class="hero-edge-vignette"></div>
+  </div>
+
+  <!-- Left Negative-Space Editorial Overlay -->
+  <div class="relative z-20 mx-auto w-full max-w-7xl px-4 pt-24 pb-16 sm:px-6 sm:pt-28 sm:pb-20 lg:px-10">
+    <div class="max-w-[565px]">
+      <!-- Monospace Status Badge (Step 1: 80ms) -->
+      <div
+        style="--hero-delay: 80ms;"
+        class="hero-enter inline-flex max-w-full items-center gap-2.5 rounded-2xl border border-white/[0.1] bg-[rgba(15,15,25,0.85)] px-3.5 py-1.5 shadow-[0_0_24px_rgba(139,92,246,0.12)] sm:rounded-full"
+      >
+        <span
+          class="h-2 w-2 shrink-0 rounded-full bg-emerald-accepted shadow-[0_0_10px_rgba(16,185,129,0.9)] animate-status-pulse"
+          aria-hidden="true"
+        ></span>
+        <span
+          class="font-mono text-[10px] leading-snug font-medium tracking-[0.11em] text-slate-200/95 uppercase sm:text-[11px] sm:tracking-[0.13em]"
+        >
+          {{ hero().badge }}
+        </span>
+      </div>
+
+      <!-- Main Headline (Step 2: 180ms) -->
+      <h1
+        style="--hero-delay: 180ms;"
+        class="hero-enter mt-6 font-sans text-3xl font-extrabold tracking-[-0.035em] text-white break-normal sm:mt-7 sm:text-5xl lg:text-[3.75rem] lg:leading-[1.06]"
+      >
+        <span class="bg-gradient-to-br from-white via-white to-slate-300/85 bg-clip-text text-transparent">
+          {{ hero().headline }}
+        </span>
+      </h1>
+
+      <!-- Subtitle (Step 3: 280ms) -->
+      <p
+        style="--hero-delay: 280ms;"
+        class="hero-enter mt-6 max-w-[500px] text-base leading-relaxed text-slate-300/85 sm:text-lg sm:leading-[1.68]"
+      >
+        {{ hero().subtitle }}
+      </p>
+
+      <!-- Action Buttons (Step 4: 380ms) -->
+      <div
+        style="--hero-delay: 380ms;"
+        class="hero-enter mt-9 flex flex-wrap items-center gap-3.5 sm:gap-4"
+      >
+        <a
+          href="#projects"
+          class="hero-primary-btn group relative inline-flex items-center gap-2.5 rounded-xl px-6 py-3.5 text-sm font-semibold tracking-wide text-white"
+        >
+          <span>View Projects</span>
+          <svg
+            class="h-4 w-4 transition-transform duration-200 group-hover:translate-x-1"
+            viewBox="0 0 16 16"
+            fill="none"
+            aria-hidden="true"
+          >
+            <path
+              d="M3.5 8H12.5M12.5 8L8.5 4M12.5 8L8.5 12"
+              stroke="currentColor"
+              stroke-width="1.6"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+          </svg>
+        </a>
+
+        <!-- Sleek Outlined Download CV Button -->
+        <a
+          [href]="resume.resumeUrl"
+          [attr.download]="resume.downloadFilename"
+          target="_blank"
+          rel="noopener noreferrer"
+          (click)="resume.notifyDownloadStarted()"
+          class="hero-cv-btn group relative inline-flex items-center gap-2.5 rounded-xl px-5 py-3.5 font-mono text-[13px] font-medium text-slate-100"
+          [class.is-downloading]="resume.isDownloading()"
+        >
+          @if (resume.isDownloading()) {
+            <svg class="h-4 w-4 shrink-0 text-emerald-accepted" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 10.5l3.5 3.5L15.5 6.5" />
+            </svg>
+            <span class="text-emerald-300">Downloading CV...</span>
+          } @else {
+            <svg class="h-4 w-4 shrink-0 text-cyan-cyber transition-transform duration-200 group-hover:translate-y-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v11m0 0l-4-4m4 4l4-4M4 19h16" />
+            </svg>
+            <span>Download CV</span>
+          }
+        </a>
+
+        <a
+          href="#contact"
+          class="hero-glass-btn group relative inline-flex items-center gap-2.5 rounded-xl px-5 py-3.5 font-mono text-[13px] font-medium text-slate-200"
+        >
+          <svg class="h-4 w-4 shrink-0 text-violet-electric" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <rect x="3" y="5" width="18" height="14" rx="2" />
+            <path d="M3 7l9 6 9-6" />
+          </svg>
+          <span>Contact Me</span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Minimalist Algorithmic Telemetry Pill (CSS-Driven, Zero Angular CD) -->
+  <div
+    style="--hero-delay: 480ms;"
+    class="hero-enter hero-telemetry pointer-events-none absolute right-6 bottom-6 z-20 hidden items-center gap-2.5 rounded-full border border-white/[0.08] bg-[rgba(15,15,25,0.85)] px-3.5 py-1.5 font-mono text-[11px] sm:flex lg:right-10 lg:bottom-8"
+    aria-hidden="true"
+  >
+    <span class="hero-telemetry-dot h-1.5 w-1.5 rounded-full"></span>
+    <span class="hero-telemetry-idle tracking-wider text-slate-400">
+      HOVER RIGHT // ILLUMINATE DP &amp; TREE
+    </span>
+    <span class="hero-telemetry-accepted tracking-wider text-emerald-accepted">
+      VERDICT: ACCEPTED // OPTIMAL PATH
+    </span>
+  </div>
+</section>

@@ -1,0 +1,158 @@
+<section
+  id="experience"
+  class="section-contained relative overflow-hidden border-t border-white/[0.06] bg-obsidian py-20 sm:py-28"
+>
+  <div
+    class="pointer-events-none absolute top-0 left-1/2 h-px w-2/3 -translate-x-1/2 bg-gradient-to-r from-transparent via-cyan-cyber/40 to-transparent"
+    aria-hidden="true"
+  ></div>
+
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-10">
+    <!-- Section Header -->
+    <div appRevealOnScroll class="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+      <div>
+        <div
+          class="inline-flex items-center gap-2.5 rounded-full border border-white/[0.09] bg-[rgba(15,15,25,0.85)] px-3.5 py-1.5"
+        >
+          <span
+            class="h-1.5 w-1.5 shrink-0 rounded-full bg-cyan-cyber shadow-[0_0_8px_#06b6d4]"
+            aria-hidden="true"
+          ></span>
+          <span class="font-mono text-[11px] font-medium tracking-[0.18em] text-slate-300 uppercase">
+            04 // Work History
+          </span>
+        </div>
+
+        <h2
+          class="mt-4 font-sans text-3xl font-extrabold tracking-[-0.03em] text-white sm:text-4xl"
+        >
+          <span class="bg-gradient-to-br from-white via-white to-slate-300/80 bg-clip-text text-transparent">
+            Experience
+          </span>
+        </h2>
+      </div>
+
+      <span class="font-mono text-xs text-slate-500">
+        AI MODEL TRAINING • ALGORITHMIC ENGINEERING
+      </span>
+    </div>
+
+    <!-- Architectural Vertical Timeline -->
+    <div class="exp-timeline relative mt-12">
+      <!-- Glowing Vertical Gradient Spine Drawn Downward on Scroll (scaleY 0 -> 1) -->
+      <div
+        appRevealOnScroll="spine"
+        [revealDelay]="90"
+        class="exp-spine pointer-events-none absolute top-4 bottom-4"
+        aria-hidden="true"
+      >
+        <span class="exp-spine-line"></span>
+        <span class="exp-spine-aura"></span>
+      </div>
+
+      <ol class="relative space-y-7 sm:space-y-8">
+        @for (exp of experiences(); track exp.id; let idx = $index) {
+          <li
+            appRevealOnScroll
+            [revealDelay]="60"
+            class="exp-item relative pl-11 sm:pl-16"
+            [attr.data-accent]="exp.accent"
+          >
+            <!-- Glowing Timeline Milestone Node + Horizontal Connector -->
+            <div class="exp-node-anchor pointer-events-none" aria-hidden="true">
+              <span class="exp-node-trace"></span>
+              <span class="exp-milestone-node">
+                <span class="exp-milestone-dot"></span>
+              </span>
+            </div>
+
+            <!-- Experience Card with appCursorSpotlight & Top Gradient Hairline -->
+            <article
+              appTilt3d
+              appCursorSpotlight
+              [maxTilt]="2.2"
+              [attr.data-accent]="exp.accent"
+              class="obsidian-card exp-card relative min-w-0 overflow-hidden rounded-2xl p-5 sm:p-7 lg:p-8"
+            >
+              <span class="exp-top-bar" aria-hidden="true"></span>
+
+              <!-- Non-Colliding Header: Org Monogram + Company/Role + Date/Location Pill -->
+              <div class="relative z-10 flex flex-col gap-4 border-b border-white/[0.07] pb-5 lg:flex-row lg:items-start lg:justify-between">
+                <div class="flex min-w-0 items-start gap-3.5">
+                  <span
+                    class="exp-org-badge flex h-11 w-11 shrink-0 items-center justify-center rounded-xl font-mono text-xs font-bold tracking-wider"
+                    aria-hidden="true"
+                  >
+                    {{ exp.monogram }}
+                  </span>
+
+                  <div class="min-w-0">
+                    <div class="flex flex-wrap items-center gap-2">
+                      <span class="font-mono text-[10px] font-semibold tracking-[0.14em] text-slate-500">
+                        {{ formatStep(idx) }}
+                      </span>
+                      <h3 class="font-sans text-lg font-bold leading-snug tracking-tight text-white break-normal sm:text-xl">
+                        {{ exp.company }}
+                      </h3>
+                    </div>
+                    <p class="exp-role-text mt-1 font-sans text-sm font-medium break-normal sm:text-[15px]">
+                      {{ exp.role }}
+                    </p>
+                  </div>
+                </div>
+
+                <!-- Unified Monospace Date & Location Pill -->
+                <div
+                  class="exp-meta-pill inline-flex w-fit max-w-full shrink-0 flex-wrap items-center gap-x-2 gap-y-1 rounded-xl px-3 py-1.5 font-mono text-[11px] font-medium text-slate-200"
+                >
+                  <span class="exp-meta-dot h-1.5 w-1.5 shrink-0 rounded-full" aria-hidden="true"></span>
+                  <span>{{ exp.period }}</span>
+                  <span class="text-slate-600" aria-hidden="true">•</span>
+                  <span class="text-slate-400">{{ exp.location }}</span>
+                </div>
+              </div>
+
+              <!-- Impact Metric Highlight Chips -->
+              @if (exp.metrics.length) {
+                <div class="relative z-10 mt-5 flex flex-wrap gap-2">
+                  @for (metric of exp.metrics; track metric) {
+                    <span
+                      class="exp-metric-chip inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1 font-mono text-[11px] font-medium"
+                    >
+                      <span class="exp-metric-dot h-1.5 w-1.5 shrink-0 rounded-full" aria-hidden="true"></span>
+                      <span>{{ metric }}</span>
+                    </span>
+                  }
+                </div>
+              }
+
+              <!-- Consistent Glowing Cyan Achievement Bullets -->
+              <ul class="relative z-10 mt-5 space-y-3 text-sm leading-relaxed text-slate-200/90 break-normal sm:text-[15px]">
+                @for (bullet of exp.highlights; track bullet) {
+                  <li class="flex items-start gap-3">
+                    <span
+                      class="exp-bullet-dot mt-2 h-1.5 w-1.5 shrink-0 rounded-full"
+                      aria-hidden="true"
+                    ></span>
+                    <span class="min-w-0">{{ bullet }}</span>
+                  </li>
+                }
+              </ul>
+
+              <!-- Bottom Technical Chips -->
+              <div class="relative z-10 mt-6 flex flex-wrap gap-2 border-t border-white/[0.06] pt-4">
+                @for (tag of exp.tags; track tag) {
+                  <span
+                    class="interactive-pill rounded-md border border-white/[0.08] bg-white/[0.03] px-2.5 py-1 font-mono text-[11px] text-slate-300"
+                  >
+                    {{ tag }}
+                  </span>
+                }
+              </div>
+            </article>
+          </li>
+        }
+      </ol>
+    </div>
+  </div>
+</section>

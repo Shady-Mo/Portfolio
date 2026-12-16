@@ -1,0 +1,177 @@
+<section
+  id="skills"
+  class="section-contained relative overflow-hidden border-t border-white/[0.06] bg-obsidian py-20 sm:py-28"
+>
+  <div
+    class="pointer-events-none absolute top-0 left-1/2 h-px w-2/3 -translate-x-1/2 bg-gradient-to-r from-transparent via-violet-electric/45 to-transparent"
+    aria-hidden="true"
+  ></div>
+
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-10">
+    <!-- Section Header -->
+    <div appRevealOnScroll class="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+      <div>
+        <div
+          class="inline-flex items-center gap-2.5 rounded-full border border-white/[0.09] bg-[rgba(15,15,25,0.85)] px-3.5 py-1.5"
+        >
+          <span
+            class="h-1.5 w-1.5 shrink-0 rounded-full bg-emerald-accepted shadow-[0_0_8px_#10b981]"
+            aria-hidden="true"
+          ></span>
+          <span class="font-mono text-[11px] font-medium tracking-[0.18em] text-slate-300 uppercase">
+            03 // Technical Matrix
+          </span>
+        </div>
+
+        <h2
+          class="mt-4 font-sans text-3xl font-extrabold tracking-[-0.03em] text-white sm:text-4xl"
+        >
+          <span class="bg-gradient-to-br from-white via-white to-slate-300/80 bg-clip-text text-transparent">
+            Skills Summary
+          </span>
+        </h2>
+      </div>
+
+      <span class="font-mono text-xs text-slate-500">
+        7 CORE DOMAINS // FULL-STACK &amp; SYSTEMS
+      </span>
+    </div>
+
+    <!-- Unified Dark Pill Filter Bar (Horizontally Scrollable on Mobile, Centered Flex-Wrap on Desktop) -->
+    <div appRevealOnScroll [revealDelay]="90" class="mt-9 flex justify-start md:justify-center">
+      <div class="skills-tab-tray w-full max-w-full overflow-x-auto no-scrollbar rounded-2xl p-1.5 md:w-auto">
+        <div
+          role="tablist"
+          aria-label="Filter technical skills by domain"
+          class="skills-tablist relative inline-flex flex-nowrap items-center gap-1 md:flex md:flex-wrap md:justify-center"
+        >
+          <span #activePill class="skills-active-pill" aria-hidden="true"></span>
+
+          @for (tab of tabs; track tab) {
+            <button
+              #tabBtn
+              type="button"
+              role="tab"
+              [attr.aria-selected]="selectedTab() === tab"
+              (click)="selectTab(tab)"
+              class="skills-filter-tab relative z-10 inline-flex shrink-0 items-center gap-1.5 rounded-xl px-3 py-2 font-mono text-[11px] font-medium whitespace-nowrap sm:px-3.5 sm:text-xs"
+              [class.is-selected]="selectedTab() === tab"
+            >
+              <span>{{ tab }}</span>
+              <span class="skills-tab-count text-[10px]">{{ countFor(tab) }}</span>
+            </button>
+          }
+        </div>
+      </div>
+    </div>
+
+    <!-- Bento Grid (3-Col Balanced under All; Centered & Expanded on Single Tab) -->
+    <div class="mt-9" [class]="gridLayoutClass()">
+      @for (group of filteredCategories(); track trackCategoryKey(group.id); let idx = $index; let total = $count) {
+        <article
+          appRevealOnScroll
+          [revealDelay]="rowStaggerDelay(idx)"
+          [revealDisabled]="transitionVersion() > 0"
+          appTilt3d
+          appCursorSpotlight
+          [maxTilt]="total === 1 ? 1.8 : 3.2"
+          [attr.data-accent]="group.accent"
+          [class]="cardSpanClass(group)"
+          [style.--stagger-delay.ms]="idx * 30"
+          [class.is-expanded]="total === 1"
+          [class.skill-card-enter]="transitionVersion() > 0"
+          class="obsidian-card skill-card group relative overflow-hidden rounded-2xl p-6 sm:p-7"
+        >
+          <!-- Top Accent Gradient Hairline Bar -->
+          <span class="skill-top-bar" aria-hidden="true"></span>
+
+          <!-- Sleek Category Header: Custom SVG Icon + Title + Zero-Padded Monospace Count -->
+          <div class="relative z-10 flex items-center justify-between gap-3">
+            <div class="flex min-w-0 items-center gap-3.5">
+              <span
+                class="skill-icon-box flex h-10 w-10 shrink-0 items-center justify-center rounded-xl"
+                aria-hidden="true"
+              >
+                @switch (group.icon) {
+                  @case ('terminal') {
+                    <svg class="h-4.5 w-4.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                      <polyline points="4 17 10 11 4 5" stroke-linecap="round" stroke-linejoin="round" />
+                      <line x1="12" y1="19" x2="20" y2="19" stroke-linecap="round" />
+                    </svg>
+                  }
+                  @case ('server') {
+                    <svg class="h-4.5 w-4.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                      <rect x="3" y="4" width="18" height="6" rx="1.8" />
+                      <rect x="3" y="14" width="18" height="6" rx="1.8" />
+                      <circle cx="7" cy="7" r="1" fill="currentColor" stroke="none" />
+                      <circle cx="7" cy="17" r="1" fill="currentColor" stroke="none" />
+                    </svg>
+                  }
+                  @case ('layout') {
+                    <svg class="h-4.5 w-4.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                      <rect x="3" y="3" width="18" height="18" rx="2.5" />
+                      <line x1="3" y1="9" x2="21" y2="9" />
+                      <line x1="9.5" y1="9" x2="9.5" y2="21" />
+                    </svg>
+                  }
+                  @case ('database') {
+                    <svg class="h-4.5 w-4.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                      <ellipse cx="12" cy="5.5" rx="8" ry="3" />
+                      <path d="M4 5.5v6.5c0 1.66 3.58 3 8 3s8-1.34 8-3V5.5" />
+                      <path d="M4 12v6.5c0 1.66 3.58 3 8 3s8-1.34 8-3V12" />
+                    </svg>
+                  }
+                  @case ('devops') {
+                    <svg class="h-4.5 w-4.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                      <path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z" stroke-linejoin="round" />
+                      <path d="m3.3 7 8.7 5 8.7-5M12 22V12" stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>
+                  }
+                  @case ('graph') {
+                    <svg class="h-4.5 w-4.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                      <circle cx="12" cy="5" r="2.2" />
+                      <circle cx="5.5" cy="18" r="2.2" />
+                      <circle cx="18.5" cy="18" r="2.2" />
+                      <path d="M10.9 7L6.6 16M13.1 7l4.3 9M7.8 18h8.4" stroke-linecap="round" />
+                    </svg>
+                  }
+                  @case ('cpu') {
+                    <svg class="h-4.5 w-4.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                      <rect x="6" y="6" width="12" height="12" rx="2" />
+                      <rect x="9.5" y="9.5" width="5" height="5" rx="0.8" />
+                      <path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4" stroke-linecap="round" />
+                    </svg>
+                  }
+                }
+              </span>
+
+              <h3 class="truncate font-sans text-base font-bold tracking-tight text-white sm:text-lg">
+                {{ group.title }}
+              </h3>
+            </div>
+
+            <span
+              class="skill-count-badge shrink-0 rounded-lg px-2.5 py-1 font-mono text-[11px] font-semibold tracking-[0.14em]"
+            >
+              {{ formatCount(group.skills.length) }}
+            </span>
+          </div>
+
+          <!-- Uniform Resting Skill Pills with Hover-Only Illumination -->
+          <div class="relative z-10 mt-6 flex flex-wrap gap-3">
+            @for (skill of group.skills; track skill; let pillIdx = $index) {
+              <span
+                [style.--pill-stagger.ms]="pillIdx * 30"
+                [class.skill-pill-enter]="transitionVersion() > 0"
+                class="skill-badge relative inline-flex w-fit items-center gap-2.5 rounded-xl border px-3.5 py-1.5 font-mono text-xs font-medium whitespace-nowrap"
+              >
+                <span class="skill-pill-dot relative z-10 h-1.5 w-1.5 shrink-0 rounded-full" aria-hidden="true"></span>
+                <span class="relative z-10">{{ skill }}</span>
+              </span>
+            }
+          </div>
+        </article>
+      }
+    </div>
+  </div>
+</section>

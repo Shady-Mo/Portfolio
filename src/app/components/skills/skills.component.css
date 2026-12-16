@@ -1,0 +1,159 @@
+.skills-tab-tray {
+  background: rgba(15, 15, 25, 0.88);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
+}
+
+.skills-active-pill {
+  position: absolute;
+  inset: 0 auto auto 0;
+  z-index: 0;
+  width: var(--pill-w, 0px);
+  height: var(--pill-h, 0px);
+  border-radius: 12px;
+  background: linear-gradient(135deg, rgba(139, 92, 246, 0.3), rgba(6, 182, 212, 0.2));
+  border: 1px solid rgba(139, 92, 246, 0.65);
+  transform: translate3d(var(--pill-x, 0px), var(--pill-y, 0px), 0);
+  opacity: 0;
+  pointer-events: none;
+  will-change: transform, width;
+  transition:
+    transform 320ms var(--ease-spring-soft),
+    width 320ms var(--ease-spring-soft),
+    height 320ms var(--ease-spring-soft),
+    opacity 220ms var(--ease-hover);
+}
+.skills-active-pill.is-ready { opacity: 1; }
+.skills-active-pill.no-transition { transition: none; }
+
+.skills-filter-tab { color: #94a3b8; transition: color 220ms var(--ease-hover); }
+.skills-filter-tab:hover { color: #f8fafc; }
+.skills-filter-tab.is-selected { color: #fff; }
+
+.skills-tab-count {
+  padding: 1px 6px;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.06);
+  color: #94a3b8;
+  transition: background-color 220ms var(--ease-hover), color 220ms var(--ease-hover);
+}
+.skills-filter-tab.is-selected .skills-tab-count { background: rgba(139, 92, 246, 0.34); color: #f3e8ff; }
+
+.skill-card-enter { animation: skillFadeLift 300ms var(--ease-out-expo) var(--stagger-delay, 0ms) both; }
+.skill-pill-enter { animation: skillFadeLift 260ms var(--ease-out-expo) var(--pill-stagger, 0ms) both; }
+
+.skill-card { --card-lift: 0px; }
+.skill-card:hover { --card-lift: -4px; }
+.skill-card.is-expanded { padding: 2rem; }
+
+.skill-card[data-accent='violet'] {
+  --card-accent: #8b5cf6;
+  --a: #8b5cf6;
+  --as: rgb(139 92 246 / 0.14);
+  --ab: rgb(139 92 246 / 0.3);
+  --ah: rgb(139 92 246 / 0.72);
+}
+.skill-card[data-accent='cyan'] {
+  --card-accent: #06b6d4;
+  --a: #06b6d4;
+  --as: rgb(6 182 212 / 0.14);
+  --ab: rgb(6 182 212 / 0.3);
+  --ah: rgb(6 182 212 / 0.72);
+}
+.skill-card[data-accent='emerald'] {
+  --card-accent: #10b981;
+  --a: #10b981;
+  --as: rgb(16 185 129 / 0.14);
+  --ab: rgb(16 185 129 / 0.3);
+  --ah: rgb(16 185 129 / 0.72);
+}
+
+.skill-top-bar {
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 2px;
+  background: linear-gradient(90deg, var(--a), #06b6d4 55%, transparent);
+  opacity: 0.42;
+  pointer-events: none;
+  transition: opacity 280ms var(--ease-hover);
+}
+.skill-card:hover .skill-top-bar { opacity: 0.92; }
+
+.skill-icon-box {
+  background: rgba(7, 7, 12, 0.85);
+  border: 1px solid var(--ab);
+  color: var(--a);
+  transition: border-color 280ms var(--ease-hover), background-color 280ms var(--ease-hover);
+}
+.skill-card:hover .skill-icon-box { border-color: var(--ah); background: var(--as); }
+
+.skill-count-badge {
+  background: rgba(7, 7, 12, 0.78);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  color: #94a3b8;
+  transition: border-color 220ms var(--ease-hover), color 220ms var(--ease-hover);
+}
+.skill-card:hover .skill-count-badge { border-color: var(--ab); color: #fff; }
+
+/* Completely Uniform Resting State — 220ms var(--ease-hover) Hover-Only Illumination */
+.skill-badge {
+  background: rgba(9, 9, 16, 0.82);
+  border-color: rgba(255, 255, 255, 0.09);
+  color: #cbd5e1;
+  transition:
+    transform 220ms var(--ease-hover),
+    border-color 220ms var(--ease-hover),
+    background-color 220ms var(--ease-hover),
+    color 220ms var(--ease-hover);
+}
+
+.skill-card.is-expanded .skill-badge {
+  padding: 0.5rem 1rem;
+  font-size: 0.8125rem;
+}
+
+.skill-badge::after {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  border: 1px solid var(--ah);
+  background: linear-gradient(135deg, var(--as), rgba(15, 15, 25, 0.18));
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 220ms var(--ease-hover);
+}
+
+.skill-pill-dot {
+  background-color: var(--a);
+  opacity: 0.42;
+  transition: opacity 220ms var(--ease-hover), transform 220ms var(--ease-hover);
+}
+
+.skill-badge:hover {
+  transform: translate3d(0, -2px, 0);
+  border-color: var(--ah);
+  color: #ffffff;
+}
+
+.skill-badge:hover::after {
+  opacity: 1;
+}
+
+.skill-badge:hover .skill-pill-dot {
+  opacity: 1;
+  box-shadow: 0 0 8px var(--a);
+  transform: scale(1.25);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skills-active-pill,
+  .skill-card-enter,
+  .skill-pill-enter,
+  .skill-badge,
+  .skill-badge::after,
+  .skill-pill-dot {
+    transition: none;
+    animation: none;
+  }
+}
