@@ -5,7 +5,7 @@
   "outputDirectory": "dist/my-portfolio/browser",
   "rewrites": [
     {
-      "source": "/(.*)",
+      "source": "/((?!assets/|images/|.*\\..*).*)",
       "destination": "/index.html"
     }
   ]
