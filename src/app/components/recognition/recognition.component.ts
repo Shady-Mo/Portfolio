@@ -33,7 +33,7 @@ export class RecognitionComponent {
     },
     {
       id: 'delta-code-champs',
-      title: 'Delta Code Champs — 3rd Place',
+      title: 'Delta Code Champs — 1st Place',
       description: 'Problem Solving Competition across ITI Tanta, Mansoura & Menoufia.',
       accent: 'cyan',
       linkLabel: 'Certificate',
