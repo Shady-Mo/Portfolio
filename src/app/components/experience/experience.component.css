@@ -1,164 +1,89 @@
-.exp-spine {
-  left: 14px;
-  width: 2px;
-  margin-left: -1px;
+.e-rail {
+  background: linear-gradient(180deg, #8b5cf6 0%, #06b6d4 52%, #10b981 100%);
+  opacity: 0.72;
 }
-
-@media (min-width: 640px) {
-  .exp-spine {
-    left: 20px;
-  }
+.e-tab, .e-panel {
+  --ac: #8b5cf6;
+  --ac-rgb: 139, 92, 246;
+  --ac-soft: #c4b5fd;
+  --card-accent: rgba(var(--ac-rgb), 0.9);
 }
-
-.exp-spine-line {
+.e-tab[data-accent='cyan'], .e-panel[data-accent='cyan'] { --ac: #06b6d4; --ac-rgb: 6, 182, 212; --ac-soft: #67e8f9; }
+.e-tab[data-accent='emerald'], .e-panel[data-accent='emerald'] { --ac: #10b981; --ac-rgb: 16, 185, 129; --ac-soft: #6ee7b7; }
+.e-tab {
+  transition: transform 220ms var(--ease-spring-soft), border-color 200ms var(--ease-hover), background-color 200ms var(--ease-hover);
+}
+.e-tab:hover {
+  border-color: rgba(var(--ac-rgb), 0.35);
+  background: rgba(18, 18, 32, 0.85);
+}
+.e-tab.active {
+  border-color: rgba(var(--ac-rgb), 0.45);
+  border-left: 3px solid var(--ac);
+  background: rgba(16, 16, 28, 0.95);
+}
+.e-dot {
+  position: absolute;
+  top: 22px;
+  left: -21px;
+  width: 10px;
+  height: 10px;
+  border-radius: 9999px;
+  background: #141422;
+  border: 2px solid rgba(255, 255, 255, 0.25);
+  transition: transform 240ms var(--ease-spring-soft), background-color 220ms var(--ease-hover), border-color 220ms var(--ease-hover);
+}
+.e-tab.active .e-dot {
+  transform: scale(1.2);
+  background: var(--ac);
+  border-color: var(--ac-soft);
+  box-shadow: 0 0 12px var(--ac);
+}
+.e-loc {
+  background: rgba(var(--ac-rgb), 0.12);
+  border: 1px solid rgba(var(--ac-rgb), 0.26);
+  color: var(--ac-soft);
+}
+.e-panel {
+  border-color: rgba(var(--ac-rgb), 0.32);
+  animation: expPanelIn 320ms var(--ease-out-expo) both;
+}
+@keyframes expPanelIn {
+  from { opacity: 0; transform: translate3d(0, 10px, 0); }
+  to { opacity: 1; transform: translate3d(0, 0, 0); }
+}
+.e-top {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 2px;
+  pointer-events: none;
+  background: linear-gradient(90deg, var(--ac), rgba(var(--ac-rgb), 0.35) 55%, transparent);
+}
+.e-left {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 3px;
+  pointer-events: none;
+  background: linear-gradient(180deg, var(--ac), transparent 85%);
+}
+.e-wash {
   position: absolute;
   inset: 0;
-  border-radius: 9999px;
-  background: linear-gradient(180deg, #8b5cf6 0%, #06b6d4 52%, #10b981 100%);
-  opacity: 0.78;
-}
-
-.exp-spine-aura {
-  position: absolute;
-  inset: 0 auto 0 50%;
-  width: 14px;
-  transform: translateX(-50%);
-  background: linear-gradient(90deg, transparent, rgba(139, 92, 246, 0.25) 50%, transparent);
-}
-
-.exp-item[data-accent='violet'],
-.exp-card[data-accent='violet'] {
-  --card-accent: #8b5cf6;
-  --a: #8b5cf6;
-  --as: rgb(139 92 246 / 0.14);
-  --ab: rgb(139 92 246 / 0.34);
-  --ah: rgb(139 92 246 / 0.72);
-}
-
-.exp-item[data-accent='cyan'],
-.exp-card[data-accent='cyan'] {
-  --card-accent: #06b6d4;
-  --a: #06b6d4;
-  --as: rgb(6 182 212 / 0.14);
-  --ab: rgb(6 182 212 / 0.34);
-  --ah: rgb(6 182 212 / 0.72);
-}
-
-.exp-item[data-accent='emerald'],
-.exp-card[data-accent='emerald'] {
-  --card-accent: #10b981;
-  --a: #10b981;
-  --as: rgb(16 185 129 / 0.14);
-  --ab: rgb(16 185 129 / 0.34);
-  --ah: rgb(16 185 129 / 0.72);
-}
-
-.exp-node-anchor {
-  position: absolute;
-  top: 28px;
-  left: 0;
-  width: 44px;
-  height: 28px;
-  display: flex;
-  align-items: center;
-}
-
-@media (min-width: 640px) {
-  .exp-node-anchor {
-    top: 34px;
-    width: 64px;
-    height: 32px;
-  }
-}
-
-.exp-node-trace {
-  position: absolute;
-  top: 50%;
-  left: 24px;
-  right: 0;
-  height: 1.5px;
-  transform: translateY(-50%);
-  background: linear-gradient(90deg, var(--a), rgba(255, 255, 255, 0.12));
-  opacity: 0.65;
-}
-
-@media (min-width: 640px) {
-  .exp-node-trace {
-    left: 34px;
-  }
-}
-
-.exp-milestone-node {
-  position: relative;
-  left: 14px;
-  transform: translateX(-50%);
-  z-index: 10;
-  display: flex;
-  height: 24px;
-  width: 24px;
-  align-items: center;
-  justify-content: center;
-  border-radius: 8px;
-  background: #0a0a13;
-  border: 1px solid var(--ab);
-  box-shadow: 0 0 14px -2px var(--ab);
-}
-
-@media (min-width: 640px) {
-  .exp-milestone-node {
-    left: 20px;
-    height: 28px;
-    width: 28px;
-    border-radius: 9px;
-  }
-}
-
-.exp-milestone-dot {
-  height: 8px;
-  width: 8px;
-  border-radius: 9999px;
-  background: var(--a);
-  box-shadow: 0 0 10px var(--a);
-}
-
-.exp-card { --card-lift: 0px; }
-.exp-card:hover { --card-lift: -4px; }
-
-.exp-top-bar {
-  position: absolute;
-  inset: 0 0 auto 0;
-  height: 2px;
-  background: linear-gradient(90deg, var(--a), #06b6d4 55%, transparent);
-  opacity: 0.45;
   pointer-events: none;
-  transition: opacity 280ms var(--ease-hover);
+  background: radial-gradient(ellipse 55% 65% at 0 0, rgba(var(--ac-rgb), 0.11), transparent 72%);
 }
-.exp-card:hover .exp-top-bar { opacity: 0.95; }
-
-.exp-org-badge {
-  background: rgba(7, 7, 12, 0.88);
-  border: 1px solid var(--ab);
-  color: var(--a);
-  transition: border-color 280ms var(--ease-hover), background-color 280ms var(--ease-hover);
+.e-mono {
+  background: rgba(var(--ac-rgb), 0.14);
+  border: 1px solid rgba(var(--ac-rgb), 0.36);
+  color: var(--ac-soft);
 }
-.exp-card:hover .exp-org-badge { border-color: var(--ah); background: var(--as); }
-
-.exp-role-text { color: var(--a); }
-
-.exp-meta-pill {
-  background: rgba(7, 7, 12, 0.82);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-}
-.exp-meta-dot { background: var(--a); box-shadow: 0 0 8px var(--a); }
-
-.exp-metric-chip {
-  background: linear-gradient(135deg, var(--as), rgba(9, 9, 16, 0.85));
-  border: 1px solid var(--ab);
+.e-role, .e-check { color: var(--ac-soft); }
+.e-pill-dot { background: var(--ac); box-shadow: 0 0 8px var(--ac); }
+.e-metric {
+  background: rgba(var(--ac-rgb), 0.11);
+  border: 1px solid rgba(var(--ac-rgb), 0.3);
   color: #e2e8f0;
 }
-.exp-metric-dot { background: var(--a); }
-
-.exp-bullet-dot {
-  background-color: #06b6d4;
-  box-shadow: 0 0 8px #06b6d4;
+@media (prefers-reduced-motion: reduce) {
+  .e-panel { animation: none; }
 }

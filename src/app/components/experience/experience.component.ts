@@ -1,13 +1,13 @@
-import { ChangeDetectionStrategy, Component, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, signal } from '@angular/core';
 import { CursorSpotlightDirective } from '../../directives/cursor-spotlight.directive';
 import { RevealOnScrollDirective } from '../../directives/reveal-on-scroll.directive';
-import { Tilt3dDirective } from '../../directives/tilt-3d.directive';
 import { ExperienceItem } from '../../models/portfolio.model';
+import { SectionHeaderComponent } from '../section-header/section-header.component';
 
 @Component({
   selector: 'app-experience',
   standalone: true,
-  imports: [Tilt3dDirective, CursorSpotlightDirective, RevealOnScrollDirective],
+  imports: [CursorSpotlightDirective, RevealOnScrollDirective, SectionHeaderComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './experience.component.html',
   styleUrl: './experience.component.css',
@@ -62,6 +62,16 @@ export class ExperienceComponent {
       accent: 'cyan',
     },
   ]);
+
+  protected readonly selectedId = signal<string>('afterquery-experts');
+
+  protected readonly selectedExperience = computed(
+    () => this.experiences().find((exp) => exp.id === this.selectedId()) ?? this.experiences()[0],
+  );
+
+  protected selectExperience(id: string): void {
+    this.selectedId.set(id);
+  }
 
   protected formatStep(idx: number): string {
     return String(idx + 1).padStart(2, '0');

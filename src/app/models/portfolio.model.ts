@@ -91,16 +91,23 @@ export interface ExperienceItem {
   readonly accent: AccentTone;
 }
 
+export type ProjectIconName = 'code' | 'globe' | 'layers' | 'cart' | 'users';
+
 export interface ResumeProject {
   readonly id: string;
   readonly title: string;
-  readonly subtitle: string;
-  readonly githubUrl: string;
-  readonly repoLabel: string;
-  readonly flagship?: boolean;
+  readonly summary: string;
+  readonly problem: string;
+  readonly solution: string;
+  readonly highlights: readonly string[];
   readonly stack: readonly string[];
-  readonly bullets: readonly string[];
   readonly accent: AccentTone;
+  readonly icon: ProjectIconName;
+  readonly featured?: boolean;
+  readonly githubUrl: string;
+  readonly secondaryGithubUrl?: string;
+  readonly secondaryGithubLabel?: string;
+  readonly liveDemoUrl?: string;
 }
 
 export interface HonorAchievement {

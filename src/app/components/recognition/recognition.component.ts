@@ -3,11 +3,12 @@ import { CursorSpotlightDirective } from '../../directives/cursor-spotlight.dire
 import { RevealOnScrollDirective } from '../../directives/reveal-on-scroll.directive';
 import { Tilt3dDirective } from '../../directives/tilt-3d.directive';
 import { HonorAchievement, LanguageItem } from '../../models/portfolio.model';
+import { SectionHeaderComponent } from '../section-header/section-header.component';
 
 @Component({
   selector: 'app-recognition',
   standalone: true,
-  imports: [Tilt3dDirective, CursorSpotlightDirective, RevealOnScrollDirective],
+  imports: [Tilt3dDirective, CursorSpotlightDirective, RevealOnScrollDirective, SectionHeaderComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './recognition.component.html',
   styleUrl: './recognition.component.css',
@@ -25,15 +26,14 @@ export class RecognitionComponent {
     {
       id: 'codeforces',
       title: 'Codeforces Expert',
-      description: 'Handle: Shady_Mo',
+      description: 'Competitive programming handle Shady_Mo — algorithmic problem solving & rated rounds.',
       accent: 'cyan',
       linkLabel: 'Shady_Mo',
       href: 'https://codeforces.com/profile/Shady_Mo',
-      monoDescription: true,
     },
     {
       id: 'delta-code-champs',
-      title: 'Delta Code Champs — 1st Place',
+      title: 'Delta Code Champs — 3rd Place',
       description: 'Problem Solving Competition across ITI Tanta, Mansoura & Menoufia.',
       accent: 'cyan',
       linkLabel: 'Certificate',

@@ -17,11 +17,12 @@ import { CursorSpotlightDirective } from '../../directives/cursor-spotlight.dire
 import { RevealOnScrollDirective } from '../../directives/reveal-on-scroll.directive';
 import { Tilt3dDirective } from '../../directives/tilt-3d.directive';
 import { SkillCategory, SkillFilterTab } from '../../models/portfolio.model';
+import { SectionHeaderComponent } from '../section-header/section-header.component';
 
 @Component({
   selector: 'app-skills',
   standalone: true,
-  imports: [Tilt3dDirective, CursorSpotlightDirective, RevealOnScrollDirective],
+  imports: [Tilt3dDirective, CursorSpotlightDirective, RevealOnScrollDirective, SectionHeaderComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './skills.component.html',
   styleUrl: './skills.component.css',
@@ -54,8 +55,8 @@ export class SkillsComponent {
       icon: 'terminal',
       filterGroup: 'Languages',
       accent: 'violet',
-      bentoSpanClass: 'lg:col-span-1',
-      skills: ['C#', 'C++', 'C', 'Python', 'Java', 'JavaScript', 'TypeScript', 'SQL'],
+      bentoSpanClass: 'lg:col-span-2',
+      skills: ['C#', 'C++', 'C', 'Python', 'Java', 'JavaScript', 'SQL'],
     },
     {
       id: 'backend',
@@ -63,7 +64,7 @@ export class SkillsComponent {
       icon: 'server',
       filterGroup: 'Backend',
       accent: 'cyan',
-      bentoSpanClass: 'lg:col-span-1',
+      bentoSpanClass: 'lg:col-span-2',
       skills: ['ASP.NET Core', 'ASP.NET MVC', 'Entity Framework Core', 'LINQ', 'REST APIs', 'gRPC'],
     },
     {
@@ -72,7 +73,7 @@ export class SkillsComponent {
       icon: 'layout',
       filterGroup: 'Frontend',
       accent: 'emerald',
-      bentoSpanClass: 'lg:col-span-1',
+      bentoSpanClass: 'lg:col-span-2',
       skills: ['Angular', 'TypeScript', 'HTML', 'CSS', 'Bootstrap', 'Tailwind CSS', 'jQuery'],
     },
     {
@@ -81,7 +82,7 @@ export class SkillsComponent {
       icon: 'database',
       filterGroup: 'Databases',
       accent: 'cyan',
-      bentoSpanClass: 'lg:col-span-1',
+      bentoSpanClass: 'lg:col-span-2',
       skills: ['SQL Server', 'PostgreSQL', 'Redis', 'Qdrant'],
     },
     {
@@ -90,7 +91,7 @@ export class SkillsComponent {
       icon: 'devops',
       filterGroup: 'Tools & DevOps',
       accent: 'violet',
-      bentoSpanClass: 'lg:col-span-2',
+      bentoSpanClass: 'lg:col-span-4',
       skills: [
         'Git',
         'GitHub',
@@ -107,7 +108,7 @@ export class SkillsComponent {
       icon: 'graph',
       filterGroup: 'Fundamentals & Architecture',
       accent: 'emerald',
-      bentoSpanClass: 'lg:col-span-1',
+      bentoSpanClass: 'lg:col-span-3',
       skills: ['Data Structures', 'Algorithms', 'OOP', 'SOLID', 'Design Patterns'],
     },
     {
@@ -116,7 +117,7 @@ export class SkillsComponent {
       icon: 'cpu',
       filterGroup: 'Fundamentals & Architecture',
       accent: 'violet',
-      bentoSpanClass: 'md:col-span-2 lg:col-span-2',
+      bentoSpanClass: 'md:col-span-2 lg:col-span-3',
       skills: ['Microservices', 'System Design', 'Clean Code', 'Unit Testing', 'SDLC', 'Agile'],
     },
   ]);
@@ -132,7 +133,7 @@ export class SkillsComponent {
 
   protected readonly gridLayoutClass = computed(() => {
     if (this.selectedTab() === 'All') {
-      return 'grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3';
+      return 'grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-6';
     }
     if (this.filteredCategories().length === 1) {
       return 'mx-auto grid max-w-4xl grid-cols-1 gap-5';

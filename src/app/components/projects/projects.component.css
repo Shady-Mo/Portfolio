@@ -1,117 +1,88 @@
-.project-card {
+.p-card {
   --card-lift: 0px;
+  --ac: #8b5cf6;
+  --ac-rgb: 139, 92, 246;
+  --ac-soft: #c4b5fd;
+  --card-accent: rgba(var(--ac-rgb), 0.9);
+  transition: transform 280ms var(--ease-spring-soft), border-color 280ms var(--ease-hover);
 }
-
-.project-card:hover {
-  --card-lift: -4px;
-  border-color: rgba(139, 92, 246, 0.28);
+.p-card[data-accent='emerald'] { --ac: #10b981; --ac-rgb: 16, 185, 129; --ac-soft: #6ee7b7; }
+.p-card[data-accent='cyan'] { --ac: #06b6d4; --ac-rgb: 6, 182, 212; --ac-soft: #67e8f9; }
+.p-card:not(.open):hover { --card-lift: -2px; border-color: rgba(var(--ac-rgb), 0.3); }
+.p-card.open {
+  border-color: rgba(var(--ac-rgb), 0.42);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.03), transparent 40%), rgba(13, 13, 22, 0.94);
 }
-
-.project-card[data-accent='violet'] {
-  --card-accent: #8b5cf6;
-}
-
-.project-card[data-accent='cyan'] {
-  --card-accent: #06b6d4;
-}
-
-.project-card[data-accent='emerald'] {
-  --card-accent: #10b981;
-}
-
-/* Subtle Top Accent Gradient Hairline Bar */
-.card-top-bar {
+.p-bar {
   position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
+  inset: 0 0 auto;
   height: 2px;
-  background: linear-gradient(90deg, #8b5cf6 0%, #06b6d4 55%, transparent 100%);
-  opacity: 0.45;
   pointer-events: none;
+  background: linear-gradient(90deg, var(--ac), rgba(var(--ac-rgb), 0.35) 55%, transparent);
+  opacity: 0.35;
   transition: opacity 280ms var(--ease-hover);
 }
-
-.project-card:hover .card-top-bar {
-  opacity: 0.95;
+.p-wash {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(ellipse 55% 65% at 0 0, rgba(var(--ac-rgb), 0.12), transparent 72%);
+  opacity: 0.45;
+  transition: opacity 320ms var(--ease-hover);
 }
-
-/* Subtle Architectural Node-Graph Corner Decoration */
-.card-corner-graph {
-  opacity: 0.16;
-  transition: opacity 280ms var(--ease-hover);
+.p-card:hover .p-bar, .p-card.open .p-bar { opacity: 0.95; }
+.p-card:hover .p-wash, .p-card.open .p-wash { opacity: 1; }
+.p-num {
+  position: absolute;
+  top: 0.35rem;
+  right: 1.25rem;
+  color: rgba(var(--ac-rgb), 0.16);
+  opacity: 0.42;
+  transition: transform 320ms var(--ease-spring-soft), opacity 280ms var(--ease-hover);
 }
-
-.project-card:hover .card-corner-graph {
-  opacity: 0.36;
+.p-card.open .p-num { opacity: 0.65; }
+.p-card:hover .p-num { transform: scale(1.06); opacity: 0.85; }
+.p-ico {
+  background: rgba(var(--ac-rgb), 0.12);
+  border: 1px solid rgba(var(--ac-rgb), 0.3);
+  color: var(--ac-soft);
+  transition: transform 280ms var(--ease-spring-soft), border-color 240ms var(--ease-hover);
 }
-
-/* Monospace Project Index Badge (01..07) */
-.project-index-badge {
-  background: rgba(7, 7, 12, 0.78);
-  border: 1px solid rgba(139, 92, 246, 0.3);
-  color: #c4b5fd;
-  transition: border-color 220ms var(--ease-hover), color 220ms var(--ease-hover);
+.p-card:hover .p-ico { transform: rotate(-4deg) scale(1.04); }
+.p-card.open .p-ico {
+  background: rgba(var(--ac-rgb), 0.2);
+  border-color: rgba(var(--ac-rgb), 0.55);
+  box-shadow: 0 0 22px rgba(var(--ac-rgb), 0.24);
 }
-
-.project-card:hover .project-index-badge {
-  border-color: rgba(6, 182, 212, 0.55);
-  color: #ffffff;
+.p-feat { background: rgba(var(--ac-rgb), 0.14); border: 1px solid rgba(var(--ac-rgb), 0.38); color: var(--ac-soft); }
+.p-chev { transition: transform 300ms var(--ease-spring-soft), border-color 220ms var(--ease-hover), color 220ms var(--ease-hover); }
+.p-card:hover .p-chev { border-color: rgba(var(--ac-rgb), 0.4); color: #fff; }
+.p-card.open .p-chev { transform: rotate(180deg); border-color: rgba(var(--ac-rgb), 0.48); color: var(--ac-soft); }
+.p-body {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition: grid-template-rows 340ms var(--ease-out-expo), opacity 240ms var(--ease-hover);
 }
-
-/* Flagship System Visual Prominence (PharmaLink) */
-.flagship-card {
-  background:
-    linear-gradient(135deg, rgba(139, 92, 246, 0.08) 0%, rgba(6, 182, 212, 0.04) 45%, transparent 78%),
-    rgba(15, 15, 25, 0.88);
-  border-color: rgba(139, 92, 246, 0.28);
+.p-card.open .p-body { grid-template-rows: 1fr; opacity: 1; }
+.p-blk {
+  opacity: 0;
+  transform: translate3d(0, 10px, 0);
+  transition: opacity 320ms var(--ease-out-expo), transform 340ms var(--ease-out-expo);
 }
-
-.flagship-card .card-top-bar {
-  height: 2px;
-  background: linear-gradient(90deg, #8b5cf6 0%, #06b6d4 50%, #10b981 100%);
-  opacity: 0.75;
-}
-
-.flagship-pill {
-  background: linear-gradient(135deg, rgba(139, 92, 246, 0.2), rgba(16, 185, 129, 0.14));
-  border: 1px solid rgba(16, 185, 129, 0.4);
-  color: #a7f3d0;
-}
-
-.project-bullet-dot {
-  background-color: #06b6d4;
-  box-shadow: 0 0 8px #06b6d4;
-}
-
-.github-link-btn,
-.demo-link-btn {
-  transition:
-    transform 280ms var(--ease-spring-soft),
-    border-color 220ms var(--ease-hover),
-    background-color 220ms var(--ease-hover),
-    color 220ms var(--ease-hover);
-}
-
-.github-link-btn {
-  background: rgba(139, 92, 246, 0.14);
-  border: 1px solid rgba(139, 92, 246, 0.38);
-}
-
-.github-link-btn:hover {
-  transform: translate3d(0, -1px, 0);
-  background: rgba(139, 92, 246, 0.24);
-  border-color: rgba(6, 182, 212, 0.65);
-}
-
-.demo-link-btn {
-  background: rgba(6, 182, 212, 0.12);
-  border: 1px solid rgba(6, 182, 212, 0.38);
-}
-
-.demo-link-btn:hover {
-  transform: translate3d(0, -1px, 0);
-  background: rgba(6, 182, 212, 0.22);
-  border-color: rgba(16, 185, 129, 0.65);
-  color: #ffffff;
+.p-card.open .p-blk { opacity: 1; transform: translate3d(0, 0, 0); }
+.p-card.open .p-b1 { transition-delay: 40ms; }
+.p-card.open .p-b2 { transition-delay: 100ms; }
+.p-card.open .p-b3 { transition-delay: 160ms; }
+.p-ac-txt { color: var(--ac-soft); }
+.p-dot { background-color: var(--ac); box-shadow: 0 0 8px var(--ac); }
+.p-pill { background: rgba(var(--ac-rgb), 0.1); border: 1px solid rgba(var(--ac-rgb), 0.28); color: var(--ac-soft); }
+.p-pill:hover { border-color: rgba(var(--ac-rgb), 0.58); background: rgba(var(--ac-rgb), 0.18); }
+.p-btn { transition: transform 240ms var(--ease-spring-soft), border-color 200ms var(--ease-hover), background-color 200ms var(--ease-hover), color 200ms var(--ease-hover); }
+.p-btn:hover { transform: translate3d(0, -1px, 0); }
+.p-code:hover { border-color: rgba(255, 255, 255, 0.28); background: rgba(255, 255, 255, 0.06); color: #fff; }
+.p-demo { background: rgba(var(--ac-rgb), 0.16); border: 1px solid rgba(var(--ac-rgb), 0.45); color: var(--ac-soft); }
+.p-demo:hover { background: rgba(var(--ac-rgb), 0.26); border-color: rgba(var(--ac-rgb), 0.78); color: #fff; }
+@media (prefers-reduced-motion: reduce) {
+  .p-body, .p-blk, .p-chev, .p-ico, .p-num { transition: none !important; }
 }

@@ -3,11 +3,12 @@ import { CursorSpotlightDirective } from '../../directives/cursor-spotlight.dire
 import { RevealOnScrollDirective } from '../../directives/reveal-on-scroll.directive';
 import { Tilt3dDirective } from '../../directives/tilt-3d.directive';
 import { EducationItem } from '../../models/portfolio.model';
+import { SectionHeaderComponent } from '../section-header/section-header.component';
 
 @Component({
   selector: 'app-education',
   standalone: true,
-  imports: [Tilt3dDirective, CursorSpotlightDirective, RevealOnScrollDirective],
+  imports: [Tilt3dDirective, CursorSpotlightDirective, RevealOnScrollDirective, SectionHeaderComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './education.component.html',
   styleUrl: './education.component.css',

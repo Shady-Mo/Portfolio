@@ -32,10 +32,10 @@ export class HeroComponent {
   private readonly heroStage = viewChild.required<ElementRef<HTMLElement>>('heroStage');
 
   protected readonly hero = signal<HeroContent>({
-    badge: 'SOFTWARE ENGINEER • ITI 9-Month Graduate • CODEFORCES EXPERT',
+    badge: 'CODEFORCES EXPERT • 4X ECPC FINALIST • ITI 9-MONTH PD GRADUATE',
     headline: 'Shady Mohamed Elsayed',
     subtitle:
-      'Full-Stack Developer specializing in ASP.NET Core, .NET Core, C#, SQL Server, and Angular, with expertise in System Design to build scalable architectures.',
+      'Full-Stack Software Engineer building scalable .NET, ASP.NET Core, SQL Server & Angular systems with the algorithmic precision of a competitive programmer.',
     baseImageUrl: '/images/hero-base.webp',
     revealImageUrl: '/images/hero-reveal.webp',
     actions: [

@@ -7,14 +7,16 @@ import {
   inject,
   signal,
 } from '@angular/core';
+import { CursorSpotlightDirective } from '../../directives/cursor-spotlight.directive';
 import { RevealOnScrollDirective } from '../../directives/reveal-on-scroll.directive';
 import { SocialLink } from '../../models/portfolio.model';
 import { ResumeDownloadService } from '../../services/resume-download.service';
+import { SectionHeaderComponent } from '../section-header/section-header.component';
 
 @Component({
   selector: 'app-footer',
   standalone: true,
-  imports: [RevealOnScrollDirective],
+  imports: [CursorSpotlightDirective, RevealOnScrollDirective, SectionHeaderComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './footer.component.html',
   styleUrl: './footer.component.css',
@@ -35,19 +37,19 @@ export class FooterComponent {
     {
       id: 'github',
       label: 'GitHub',
-      handle: 'github.com/Shady-Mo',
+      handle: '@Shady-Mo',
       href: 'https://github.com/Shady-Mo',
     },
     {
       id: 'linkedin',
       label: 'LinkedIn',
-      handle: 'linkedin.com/in/shady-mohamed-swe',
+      handle: 'in/shady-mohamed-swe',
       href: 'https://linkedin.com/in/shady-mohamed-swe',
     },
     {
       id: 'codeforces',
       label: 'Codeforces',
-      handle: 'codeforces.com/profile/Shady_Mo',
+      handle: 'profile/Shady_Mo',
       href: 'https://codeforces.com/profile/Shady_Mo',
     },
   ]);
